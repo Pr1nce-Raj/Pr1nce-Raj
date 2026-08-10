@@ -4,7 +4,7 @@
 <!-- ═══════════════════════ TYPING INTRO ═══════════════════════ -->
 <div align="center">
   <a href="https://github.com/Pr1nce-raj">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2600&pause=800&color=7F5AF0&center=true&vCenter=true&width=680&lines=Pragmatic+Python+Developer;Clean+code+%3E+clever+code;Winner+%E2%80%94+Science+Mela+(CampusGigs);Winner+%E2%80%94+ByteHack%2C+Bytes.io+(ClassroomAI+Monitor);Now+building%3A+Threat+Monitor+%E2%80%94+WiFi+%2B+Bluetooth+scanner" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2600&pause=800&color=7F5AF0&center=true&vCenter=true&width=680&lines=Pragmatic+Python+Developer;Clean+code+%3E+clever+code;Winner+%E2%80%94+Science+Mela+(CampusGigs);Winner+%E2%80%94+ByteHack%2C+Bytes.io+(ClassroomAI+Monitor);Building%3A+Threat+Monitor+%E2%80%94+WiFi+%2B+Bluetooth+scanner" alt="Typing SVG" />
   </a>
 </div>
 
