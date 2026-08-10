@@ -65,7 +65,7 @@ I'm a pragmatic Python developer who cares more about **readability and structur
 | Event | Result | What I built |
 | :---- | :----- | :------------ |
 | **Science Mela Hackathon** | 🥇 Winner | **[CampusGigs](https://github.com/Adnan9-63/CampusGigs)** — as Project Strategist & Speaker |
-| **ByteHack — Bytes.io College Hackathon** | 🥇 Winner | **ClassroomAI-Monitor** — AI-based classroom engagement monitoring (Python backend + React dashboard) |
+| **ByteHack — Bytes.io College Hackathon** | 🥇 Winner | **[ClassroomAI-Monitor](https://github.com/Pr1nce-raj/ClassroomAI-Monitor)** — AI-based classroom engagement monitoring (Python backend + React dashboard) |
 
 ---
 
@@ -115,7 +115,7 @@ I'm a pragmatic Python developer who cares more about **readability and structur
 
 <div align="center">
 
-![LeetCode Stats](https://leetcard.jacoblin.cool/Prince-RaJ?theme=dark&font=JetBrains%20Mono&ext=heatmap)
+![LeetCode Stats](https://leetcard.jacoblin.cool/Prince-RaJ?theme=dark&font=JetBrains%20Mono&ext=heatmap&hide=ranking)
 
 </div>
 
@@ -123,16 +123,21 @@ I'm a pragmatic Python developer who cares more about **readability and structur
 
 ## 📊 GitHub stats
 
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Pr1nce-raj&show_icons=true&hide_border=true&bg_color=16213E&title_color=FF8906&icon_color=2CB67D&text_color=8b949e&count_private=true" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pr1nce-raj&layout=compact&hide_border=true&bg_color=16213E&title_color=FF8906&text_color=8b949e" />
-</div>
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=Pr1nce-raj&hide_border=true&background=16213E&stroke=7F5AF0&ring=FF8906&fire=FF8906&currStreakLabel=FF8906&sideLabels=8b949e&dates=6b7280&currStreakNum=e6edf3&sideNums=e6edf3" />
-</div>
-
-<br/>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="100%" src="https://github-stats-extended.vercel.app/api?username=Pr1nce-raj&show_icons=true&hide_border=true&bg_color=16213E&title_color=FF8906&icon_color=2CB67D&text_color=8b949e&count_private=true" />
+    </td>
+    <td align="center">
+      <img width="100%" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Pr1nce-raj&layout=compact&hide_border=true&bg_color=16213E&title_color=FF8906&text_color=8b949e" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img width="60%" src="https://streak-stats.demolab.com?user=Pr1nce-raj&hide_border=true&background=16213E&stroke=7F5AF0&ring=FF8906&fire=FF8906&currStreakLabel=FF8906&sideLabels=8b949e&dates=6b7280&currStreakNum=e6edf3&sideNums=e6edf3" />
+    </td>
+  </tr>
+</table>
 
 <div align="center">
   <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=Pr1nce-raj&hide_border=true&bg_color=16213E&color=FF8906&line=7F5AF0&point=ffffff&area=true&area_color=2CB67D" />
