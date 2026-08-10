@@ -12,8 +12,14 @@
   <a href="https://github.com/Pr1nce-raj">
     <img src="https://img.shields.io/badge/GitHub-Pr1nce--raj-7F5AF0?style=flat-square&logo=github&logoColor=white&labelColor=16213E" />
   </a>
+  <a href="https://www.linkedin.com/in/pr1nceraj/">
+    <img src="https://img.shields.io/badge/LinkedIn-pr1nceraj-2CB67D?style=flat-square&logo=linkedin&logoColor=white&labelColor=16213E" />
+  </a>
   <a href="https://leetcode.com/u/Prince-RaJ">
     <img src="https://img.shields.io/badge/LeetCode-Prince--RaJ-FF8906?style=flat-square&logo=leetcode&logoColor=white&labelColor=16213E" />
+  </a>
+  <a href="https://www.credly.com/users/prince-raj.9d709f94/badges">
+    <img src="https://img.shields.io/badge/Credly-Badges-7F5AF0?style=flat-square&logo=credly&logoColor=white&labelColor=16213E" />
   </a>
   <img src="https://img.shields.io/badge/Focus-Clean%20%2F%20Maintainable%20Code-2CB67D?style=flat-square&labelColor=16213E" />
   <img src="https://komarev.com/ghpvc/?username=Pr1nce-raj&style=flat-square&color=7F5AF0&labelColor=16213E&label=PROFILE+VIEWS" />
@@ -59,7 +65,7 @@ I'm a pragmatic Python developer who cares more about **readability and structur
 | Event | Result | What I built |
 | :---- | :----- | :------------ |
 | **Science Mela Hackathon** | 🥇 Winner | **[CampusGigs](https://github.com/Adnan9-63/CampusGigs)** — as Project Strategist & Speaker |
-| **ByteHack — Bytes.io College Hackathon** | 🥇 Winner | **[ClassroomAI-Monitor](https://github.com/Pr1nce-raj/ClassroomAI-Monitor)** — AI-based classroom engagement monitoring (Python backend + React dashboard) |
+| **ByteHack — Bytes.io College Hackathon** | 🥇 Winner | **ClassroomAI-Monitor** — AI-based classroom engagement monitoring (Python backend + React dashboard) |
 
 ---
 
@@ -88,6 +94,18 @@ I'm a pragmatic Python developer who cares more about **readability and structur
 <img src="https://img.shields.io/badge/Firebase%20Deployment-2CB67D?style=flat-square&logo=firebase&logoColor=white&labelColor=16213E" />
 <img src="https://img.shields.io/badge/CLI%20%2F%20PowerShell-7F5AF0?style=flat-square&logo=powershell&logoColor=white&labelColor=16213E" />
 <img src="https://img.shields.io/badge/Prompt%20Engineering%20(Gemini)-FF8906?style=flat-square&labelColor=16213E" />
+
+</div>
+
+---
+
+## 📜 Certifications
+
+<div align="center">
+
+<a href="https://www.credly.com/users/prince-raj.9d709f94/badges">
+  <img src="https://credly-readme-stats.onrender.com/api/overview?username=prince-raj.9d709f94&theme=github_dark" alt="Prince Raj's Credly Badges" />
+</a>
 
 </div>
 
