@@ -124,10 +124,6 @@ See my verified badges on **[Credly ↗](https://www.credly.com/users/prince-raj
   </tr>
 </table>
 
-<div align="center">
-  <img width="95%" alt="Contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=Pr1nce-raj&hide_border=true&bg_color=16213E&color=FF8906&line=7F5AF0&point=ffffff&area=true&area_color=2CB67D" />
-</div>
-
 ---
 
 <div align="center">
