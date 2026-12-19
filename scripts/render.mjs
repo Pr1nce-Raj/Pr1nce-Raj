@@ -119,14 +119,15 @@ function topoRing(cx, cy, rx, ry, level, totalLevels) {
 }
 
 // Secondary ridge sub-peak for natural terrain character
-function subPeakRings(cx, cy, baseRx, baseRy, count, t) {
+function subPeakRings(cx, cy, baseRx, baseRy, count, t, zBase, zStep, midLift) {
   const paths = [];
   for (let i = count; i >= 1; i--) {
     const s = i / count;
     const isIdx = i === count;
     const delay = (i * 0.25).toFixed(2);
+    const z = (zBase - (count - i) * zStep).toFixed(1);
     paths.push(
-      `<path class="rip" d="${topoRing(cx, cy, baseRx * s, baseRy * s, i + 4, 14)}" fill="${t.bg}" stroke="${isIdx ? t.topoIdx : t.topo}" stroke-width="${isIdx ? "1.05" : "0.75"}" style="--base:${isIdx ? t.topoIdx : t.topo};animation-delay:${delay}s"/>`
+      `<g class="lift" style="--z:${z}px;--ml:${midLift}px"><g class="tilt"><g class="spin"><path class="rip" d="${topoRing(cx, cy, baseRx * s, baseRy * s, i + 4, 14)}" fill="${t.bg}" stroke="${isIdx ? t.topoIdx : t.topo}" stroke-width="${isIdx ? "1.05" : "0.75"}" vector-effect="non-scaling-stroke" style="--base:${isIdx ? t.topoIdx : t.topo};animation-delay:${delay}s"/></g></g></g>`
     );
   }
   return paths.join("");
@@ -138,13 +139,15 @@ function buildTopoMap(mapX, mapY, mapW, mapH, t, isNarrow = false) {
   const maxRx = mapW * 0.44;
   const maxRy = mapH * 0.42;
   const levels = isNarrow ? 9 : 12;
+  const totalLift = isNarrow ? 42 : 66;
+  const midLift = (totalLift * 0.48).toFixed(1);
 
   let rings = "";
-  // Two faint outer orbital dashed ellipses (Nwflower signature)
-  rings += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(maxRx * 1.12).toFixed(1)}" ry="${(maxRy * 1.08).toFixed(1)}" fill="none" stroke="${t.river}" stroke-width="0.9" stroke-dasharray="4 8" opacity="0.38" class="flow"/>`;
-  rings += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(maxRx * 1.24).toFixed(1)}" ry="${(maxRy * 1.19).toFixed(1)}" fill="none" stroke="${t.river}" stroke-width="0.8" stroke-dasharray="3 9" opacity="0.24" class="flow-rev"/>`;
+  // Two faint outer orbital dashed ellipses (tilt & spin at base elevation)
+  rings += `<g class="lift" style="--z:0px;--ml:${midLift}px"><g class="tilt"><g class="spin"><ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(maxRx * 1.12).toFixed(1)}" ry="${(maxRy * 1.08).toFixed(1)}" fill="none" stroke="${t.river}" stroke-width="0.9" stroke-dasharray="4 8" vector-effect="non-scaling-stroke" opacity="0.38" class="flow"/></g></g></g>`;
+  rings += `<g class="lift" style="--z:0px;--ml:${midLift}px"><g class="tilt"><g class="spin"><ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(maxRx * 1.24).toFixed(1)}" ry="${(maxRy * 1.19).toFixed(1)}" fill="none" stroke="${t.river}" stroke-width="0.8" stroke-dasharray="3 9" vector-effect="non-scaling-stroke" opacity="0.24" class="flow-rev"/></g></g></g>`;
 
-  // Main concentric contour rings
+  // Main concentric contour rings (each lifts to its own elevation and spins 360° in 3D side view!)
   for (let i = levels; i >= 1; i--) {
     const s = Math.pow(i / levels, 0.92);
     const shiftX = (1 - s) * (mapW * 0.03);
@@ -153,11 +156,12 @@ function buildTopoMap(mapX, mapY, mapW, mapH, t, isNarrow = false) {
     const base = isIdx ? t.topoIdx : t.topo;
     const sw = isIdx ? "1.15" : "0.75";
     const delay = ((levels - i) * 0.22).toFixed(2);
-    rings += `<path class="rip" d="${topoRing(cx + shiftX, cy + shiftY, maxRx * s, maxRy * s, i, levels)}" fill="${t.bg}" stroke="${base}" stroke-width="${sw}" style="--base:${base};animation-delay:${delay}s"/>`;
+    const z = (-((levels - i) / Math.max(1, levels - 1)) * totalLift).toFixed(1);
+    rings += `<g class="lift" style="--z:${z}px;--ml:${midLift}px"><g class="tilt"><g class="spin"><path class="rip" d="${topoRing(cx + shiftX, cy + shiftY, maxRx * s, maxRy * s, i, levels)}" fill="${t.bg}" stroke="${base}" stroke-width="${sw}" vector-effect="non-scaling-stroke" style="--base:${base};animation-delay:${delay}s"/></g></g></g>`;
   }
 
-  // Secondary terrain ridge (lower left)
-  rings += subPeakRings(mapX + mapW * 0.28, mapY + mapH * 0.70, mapW * 0.14, mapH * 0.13, 3, t);
+  // Secondary terrain ridge (lower left) lifted gently off the base
+  rings += subPeakRings(mapX + mapW * 0.28, mapY + mapH * 0.70, mapW * 0.14, mapH * 0.13, 3, t, -6, isNarrow ? 5 : 7, midLift);
 
   // Subtle flowing river/signal paths
   const river1 = `M${(cx + 8).toFixed(1)} ${(cy - 4).toFixed(1)}Q${(cx + 26).toFixed(1)} ${(cy + 28).toFixed(1)} ${(cx + 34).toFixed(1)} ${(cy + 58).toFixed(1)}T${(cx + 42).toFixed(1)} ${(mapY + mapH - 6).toFixed(1)}`;
@@ -233,6 +237,8 @@ function buildTopoMap(mapX, mapY, mapW, mapH, t, isNarrow = false) {
   });
 
   return {
+    cx,
+    cy,
     defs: `
       <clipPath id="${scanId}"><rect x="${mapX}" y="${mapY}" width="${mapW}" height="${mapH}"/></clipPath>
       <linearGradient id="${scanGradId}" x1="0" x2="1">
@@ -241,11 +247,13 @@ function buildTopoMap(mapX, mapY, mapW, mapH, t, isNarrow = false) {
       </linearGradient>
     `,
     body: `
+      ${rings}
       <g clip-path="url(#${scanId})">
-        ${rings}
-        ${rivers}
-        ${scanSweep}
-        ${markers}
+        <g class="ov">
+          ${rivers}
+          ${scanSweep}
+          ${markers}
+        </g>
       </g>
       ${frame}
     `,
@@ -319,6 +327,15 @@ function renderHero(themeName, narrow = false) {
   .caret{animation:caret 1.1s steps(1) infinite}
   @keyframes sheen{0%,62%{transform:translateX(0)}82%,100%{transform:translateX(360px)}}
   .sheen{animation:sheen 8s cubic-bezier(.5,0,.5,1) 1.2s infinite}
+  .tilt,.spin{transform-origin:${topo.cx.toFixed(1)}px ${topo.cy.toFixed(1)}px}
+  @keyframes lift{0%,20%{transform:translateY(0)}34%,68%{transform:translateY(calc(var(--z) + var(--ml)))}82%,100%{transform:translateY(0)}}
+  .lift{animation:lift 20s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes tilt{0%,18%{transform:scaleY(1)}32%,70%{transform:scaleY(.42)}84%,100%{transform:scaleY(1)}}
+  .tilt{animation:tilt 20s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes spin{0%,22%{transform:rotate(0)}80%,100%{transform:rotate(360deg)}}
+  .spin{animation:spin 20s cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes ov{0%,16%{opacity:1}22%,80%{opacity:0}88%,100%{opacity:1}}
+  .ov{animation:ov 20s ease-in-out infinite}
 </style>
 <defs>
   ${topo.defs}
