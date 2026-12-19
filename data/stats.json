@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:13:20.314Z",
+  "updatedAt": "2026-12-19T07:18:16.690Z",
   "user": "Pr1nce-Raj",
   "totalStars": 8,
   "publicRepos": 10,
@@ -94,6 +94,14 @@
       "language": "Python",
       "description": "A powerful local network monitor that sweeps your Wi-Fi and Bluetooth spectrums to detect and alert you of unknown devices.",
       "updatedAt": "2026-12-14T09:27:59Z"
+    },
+    "Adnan9-63/CampusGigs": {
+      "name": "CampusGigs",
+      "stars": 0,
+      "forks": 0,
+      "commits": 6,
+      "language": "",
+      "description": ""
     }
   },
   "contributions": {
