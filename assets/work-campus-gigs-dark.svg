@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="66" viewBox="0 0 900 66" role="img" aria-label="CampusGigs — Decentralized student gig platform with Gemini AI pricing, simulated UPI wallet, and real-time chat.">
+<rect width="900" height="66" fill="#0d1117"/>
+<text x="4" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" letter-spacing="-0.3">CampusGigs</text>
+<text x="120.0" y="24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#f59e0b" letter-spacing="1.1">SCIENCE MELA WINNER</text>
+<text x="4" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9da7b3">Decentralized student gig platform with Gemini AI pricing, simulated UPI wallet, and real-time chat.</text>
+<text x="896" y="24" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#f59e0b">1ST PLACE</text>
+<text x="896" y="48" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#6e7681">Full-Stack · AI</text>
+<line x1="2" y1="65" x2="898" y2="65" stroke="#2a3038" stroke-width="1"/>
+</svg>

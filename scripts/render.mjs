@@ -579,11 +579,199 @@ function renderFooter(themeName, narrow = false) {
   fs.writeFileSync(path.join(ASSETS_DIR, file), svg, "utf8");
 }
 
+// ─── 5. Clickable Featured & Work Cards (No table boxes, no blue links!) ────
+function renderFeaturedCard(item, themeName, narrow = false) {
+  const t = THEMES[themeName];
+  const W = narrow ? 420 : 900;
+  const H = narrow ? 156 : 150;
+  const repoInfo = stats.repos?.[item.repo] || {};
+  const stars = item.starsOverride ?? repoInfo.stars ?? 0;
+  const forks = item.forksOverride ?? repoInfo.forks ?? 0;
+  const lang = item.lang || repoInfo.language || "";
+  const metaParts = [];
+  if (stars > 0) metaParts.push({ text: `★ ${stars}`, color: t.gold });
+  if (forks > 0) metaParts.push({ text: `⑂ ${forks}`, color: t.muted });
+  if (lang) metaParts.push({ text: lang, color: t.muted });
+  if (item.badge) metaParts.push({ text: item.badge, color: t.accent });
+
+  // Mini wireframe window preview (Nwflower Reims-Go style, amber themed)
+  const winW = 216;
+  const winH = 104;
+  const winX = W - winW - 6;
+  const winY = 20;
+  const miniPreview = narrow
+    ? ""
+    : `
+      <g>
+        <rect x="${winX}" y="${winY}" width="${winW}" height="${winH}" rx="4" fill="${t.bg}" stroke="${t.hair}" stroke-width="1"/>
+        <line x1="${winX}" y1="${winY + 18}" x2="${winX + winW}" y2="${winY + 18}" stroke="${t.hair}" stroke-width="1"/>
+        <circle cx="${winX + 12}" cy="${winY + 9}" r="2.2" fill="${t.accent}" opacity="0.9"/>
+        <circle cx="${winX + 21}" cy="${winY + 9}" r="2.2" fill="${t.faint}" opacity="0.5"/>
+        <circle cx="${winX + 30}" cy="${winY + 9}" r="2.2" fill="${t.faint}" opacity="0.5"/>
+        <rect x="${winX + 14}" y="${winY + 30}" width="${winW - 28}" height="62" rx="2" fill="none" stroke="${t.accent}" stroke-width="0.9" opacity="0.55"/>
+        <path d="${topoRing(winX + winW * 0.52, winY + 62, 54, 22, 2, 4)}" fill="none" stroke="${t.topoIdx}" stroke-width="0.9"/>
+        <path d="${topoRing(winX + winW * 0.52, winY + 62, 36, 14, 3, 4)}" fill="none" stroke="${t.accent}" stroke-width="0.8" opacity="0.55"/>
+        <path d="${topoRing(winX + winW * 0.52, winY + 62, 18, 7, 4, 4)}" fill="none" stroke="${t.accentBright}" stroke-width="0.8" opacity="0.75"/>
+        <path d="M${winX + winW - 44} ${winY + 64}l2 12 4-4 5 5 2-2-5-5 5-2z" fill="${t.bg}" stroke="${t.ink}" stroke-width="0.9" stroke-linejoin="round"/>
+      </g>
+    `;
+
+  let metaSvg = "";
+  let mx = 4;
+  metaParts.forEach((p) => {
+    metaSvg += `<text x="${mx}" y="${H - 22}" font-family="${FONT_MONO}" font-size="11" font-weight="${p.color === t.gold || p.color === t.accent ? "600" : "400"}" fill="${p.color}">${esc(p.text)}</text>`;
+    mx += p.text.length * 6.9 + 18;
+  });
+
+  const desc1 = item.desc[0] || "";
+  const desc2 = item.desc[1] || "";
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(item.title)}">
+<rect width="${W}" height="${H}" fill="${t.bg}"/>
+<text x="4" y="24" font-family="${FONT_MONO}" font-size="10.5" font-weight="600" fill="${t.accent}" letter-spacing="1.4">${esc(item.kicker)}</text>
+<text x="4" y="62" font-family="${FONT_SANS}" font-size="${narrow ? 28 : 34}" font-weight="700" fill="${t.ink}" letter-spacing="-0.8">${esc(item.title)}</text>
+<text x="4" y="88" font-family="${FONT_SANS}" font-size="${narrow ? 12.5 : 13.5}" fill="${t.muted}">${esc(desc1)}</text>
+${desc2 ? `<text x="4" y="106" font-family="${FONT_SANS}" font-size="${narrow ? 12.5 : 13.5}" fill="${t.muted}">${esc(desc2)}</text>` : ""}
+${metaSvg}
+${miniPreview}
+<line x1="2" y1="${H - 1}" x2="${W - 2}" y2="${H - 1}" stroke="${t.hair}" stroke-width="1"/>
+</svg>`;
+
+  const file = narrow ? `work-${item.id}-narrow.svg` : `work-${item.id}-${themeName}.svg`;
+  fs.writeFileSync(path.join(ASSETS_DIR, file), svg, "utf8");
+}
+
+function renderWorkRow(item, themeName, narrow = false) {
+  const t = THEMES[themeName];
+  const W = narrow ? 420 : 900;
+  const H = narrow ? 78 : 66;
+  const repoInfo = stats.repos?.[item.repo] || {};
+  const stars = item.starsOverride ?? repoInfo.stars ?? 0;
+  const lang = item.lang || repoInfo.language || "";
+  const titleW = item.title.length * (narrow ? 9.2 : 10.6);
+
+  const rightTop = stars > 0 ? `★ ${stars}` : item.badge || "";
+  const rightTopColor = stars > 0 ? t.gold : t.accent;
+  const rightBot = lang || "";
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(item.title)} — ${esc(item.desc)}">
+<rect width="${W}" height="${H}" fill="${t.bg}"/>
+<text x="4" y="25" font-family="${FONT_SANS}" font-size="${narrow ? 15.5 : 18}" font-weight="600" fill="${t.ink}" letter-spacing="-0.3">${esc(item.title)}</text>
+<text x="${(4 + titleW + 10).toFixed(1)}" y="24" font-family="${FONT_MONO}" font-size="${narrow ? 8.5 : 9.5}" font-weight="600" fill="${t.accent}" letter-spacing="1.1">${esc(item.kicker)}</text>
+<text x="4" y="${narrow ? 47 : 48}" font-family="${FONT_SANS}" font-size="${narrow ? 11.5 : 13}" fill="${t.muted}">${esc(item.desc)}</text>
+${rightTop ? `<text x="${W - 4}" y="24" text-anchor="end" font-family="${FONT_MONO}" font-size="11" font-weight="600" fill="${rightTopColor}">${esc(rightTop)}</text>` : ""}
+${rightBot ? `<text x="${W - 4}" y="${narrow ? 47 : 48}" text-anchor="end" font-family="${FONT_MONO}" font-size="10.5" fill="${t.faint}">${esc(rightBot)}</text>` : ""}
+<line x1="2" y1="${H - 1}" x2="${W - 2}" y2="${H - 1}" stroke="${t.hair}" stroke-width="1"/>
+</svg>`;
+
+  const file = narrow ? `work-${item.id}-narrow.svg` : `work-${item.id}-${themeName}.svg`;
+  fs.writeFileSync(path.join(ASSETS_DIR, file), svg, "utf8");
+}
+
+function renderChip(id, label, themeName) {
+  const t = THEMES[themeName];
+  const W = Math.round(label.length * 7.6 + 34);
+  const H = 32;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="15" fill="${t.bg}" stroke="${t.accent}" stroke-width="1" stroke-opacity="0.75"/>
+<text x="${W / 2}" y="20" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" font-weight="600" fill="${t.accent}" letter-spacing="0.4">${esc(label)}</text>
+</svg>`;
+  fs.writeFileSync(path.join(ASSETS_DIR, `chip-${id}-${themeName}.svg`), svg, "utf8");
+}
+
+const FEATURED_ITEM = {
+  id: "classroom-ai",
+  repo: "Pr1nce-Raj/ClassroomAI-Monitor",
+  url: "https://github.com/Pr1nce-Raj/ClassroomAI-Monitor",
+  kicker: "BYTEHACK WINNER · AI MONITORING",
+  title: "ClassroomAI-Monitor",
+  desc: [
+    "AI-powered classroom engagement monitoring with live focus scoring,",
+    "behavior detection, teacher transcription, and session analysis."
+  ],
+  lang: "Python · React",
+  badge: "1ST PLACE",
+};
+
+const FEATURED_ROWS = [
+  {
+    id: "campus-gigs",
+    repo: "Adnan9-63/CampusGigs",
+    url: "https://github.com/Adnan9-63/CampusGigs",
+    kicker: "SCIENCE MELA WINNER",
+    title: "CampusGigs",
+    desc: "Decentralized student gig platform with Gemini AI pricing, simulated UPI wallet, and real-time chat.",
+    badge: "1ST PLACE",
+    lang: "Full-Stack · AI",
+  },
+  {
+    id: "threat-monitor",
+    repo: "Pr1nce-Raj/Threat_monitor",
+    url: "https://github.com/Pr1nce-Raj/Threat_monitor",
+    kicker: "SECURITY TOOL",
+    title: "Threat_monitor",
+    desc: "Sweeps local Wi-Fi and Bluetooth spectrums to detect and alert on unknown devices.",
+    lang: "Python",
+  },
+];
+
+const MORE_ROWS = [
+  {
+    id: "study-tracker",
+    repo: "Pr1nce-Raj/Study-roadmap-tracker",
+    url: "https://github.com/Pr1nce-Raj/Study-roadmap-tracker",
+    kicker: "WEB APP · LIVE",
+    title: "Study-roadmap-tracker",
+    desc: "Multi-user study progress tracker with Google Auth, Firestore real-time sync, and offline fallback.",
+    lang: "JS · Firebase",
+  },
+  {
+    id: "loq-backlit",
+    repo: "Pr1nce-Raj/LOQ_Backlit_Customizer",
+    url: "https://github.com/Pr1nce-Raj/LOQ_Backlit_Customizer",
+    kicker: "UTILITY",
+    title: "LOQ_Backlit_Customizer",
+    desc: "Keyboard backlight customizer utility for Lenovo LOQ laptops.",
+    lang: "Python",
+  },
+  {
+    id: "portfolio",
+    repo: "Pr1nce-Raj/portfolio",
+    url: "https://github.com/Pr1nce-Raj/portfolio",
+    kicker: "PORTFOLIO",
+    title: "portfolio",
+    desc: "Interactive developer portfolio website built with a dark tactical amber UI.",
+    lang: "TypeScript · React",
+  },
+  {
+    id: "byteshop",
+    repo: "Pr1nce-Raj/ByteShop",
+    url: "https://github.com/Pr1nce-Raj/ByteShop",
+    kicker: "OPEN SOURCE",
+    title: "ByteShop",
+    desc: "Beginner-friendly open-source storefront repo built with React and Vite.",
+    lang: "JS · React",
+  },
+];
+
+const CHIPS = [
+  { id: "linkedin", label: "LinkedIn ↗", url: "https://www.linkedin.com/in/pr1nceraj/" },
+  { id: "leetcode", label: "LeetCode ↗", url: "https://leetcode.com/u/Prince-RaJ/" },
+  { id: "credly", label: "Credly Badges ↗", url: "https://www.credly.com/users/prince-raj.9d709f94/badges" },
+];
+
 // ─── Generate All Assets ──────────────────────────────────────────────────────
 for (const theme of ["dark", "light"]) {
   renderHero(theme, false);
   renderYear(theme, false);
   renderFooter(theme, false);
+  renderFeaturedCard(FEATURED_ITEM, theme, false);
+  for (const row of [...FEATURED_ROWS, ...MORE_ROWS]) {
+    renderWorkRow(row, theme, false);
+  }
+  for (const chip of CHIPS) {
+    renderChip(chip.id, chip.label, theme);
+  }
   for (const [id, sec] of Object.entries(config.sections)) {
     renderLabel(id, sec.no, sec.en, theme, false);
   }
@@ -591,6 +779,10 @@ for (const theme of ["dark", "light"]) {
 renderHero("dark", true);
 renderYear("dark", true);
 renderFooter("dark", true);
+renderFeaturedCard(FEATURED_ITEM, "dark", true);
+for (const row of [...FEATURED_ROWS, ...MORE_ROWS]) {
+  renderWorkRow(row, "dark", true);
+}
 for (const [id, sec] of Object.entries(config.sections)) {
   renderLabel(id, sec.no, sec.en, "dark", true);
 }
@@ -612,6 +804,10 @@ function pic(baseName, alt) {
   return `<picture><source media="(max-width: 600px)" srcset="${prefix}${baseName}-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="${prefix}${baseName}-dark.svg"><img src="${prefix}${baseName}-light.svg" alt="${esc(alt)}" width="100%"></picture>`;
 }
 
+function chipPic(id, alt) {
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}chip-${id}-dark.svg"><img src="${prefix}chip-${id}-light.svg" alt="${esc(alt)}" height="32"></picture>`;
+}
+
 const readme = `<!-- Generated by scripts/render.mjs from data/config.json. Your previous README is backed up in README.backup.md. -->
 
 <p>
@@ -620,36 +816,26 @@ const readme = `<!-- Generated by scripts/render.mjs from data/config.json. Your
 
 <p>
   ${pic("label-featured", "01 FEATURED & WINS")}
+  <a href="${FEATURED_ITEM.url}">${pic(`work-${FEATURED_ITEM.id}`, FEATURED_ITEM.title)}</a>
+  ${FEATURED_ROWS.map((r) => `<a href="${r.url}">${pic(`work-${r.id}`, r.title)}</a>`).join("\n  ")}
 </p>
-
-| Project | Description | Status / Result |
-| :------ | :---------- | :-------------- |
-| **[ClassroomAI-Monitor](https://github.com/Pr1nce-Raj/ClassroomAI-Monitor)** | AI-powered classroom engagement monitoring with live focus scoring, behavior detection, teacher transcription, and session analysis (Python + React). | 🥇 Winner — ByteHack, Bytes.io |
-| **[CampusGigs](https://github.com/Adnan9-63/CampusGigs)** · [Live ↗](https://campusgigs-dragondevz.netlify.app/) | Decentralized student gig-economy platform with Gemini AI descriptions & pricing, simulated UPI wallet, and real-time chat. Project Strategist & Speaker with team **DragonDevZ**. | 🥇 Winner — Science Mela |
-| **[Threat_monitor](https://github.com/Pr1nce-Raj/Threat_monitor)** | Python local network security monitor that sweeps Wi-Fi and Bluetooth spectrums to detect and alert on unknown devices. | 🛠️ Active · Python |
 
 <p>
   ${pic("label-more", "02 MORE WORK")}
+  ${MORE_ROWS.map((r) => `<a href="${r.url}">${pic(`work-${r.id}`, r.title)}</a>`).join("\n  ")}
 </p>
-
-| Project | Stack | Description |
-| :------ | :---- | :---------- |
-| **[Study-roadmap-tracker](https://github.com/Pr1nce-Raj/Study-roadmap-tracker)** · [Live ↗](https://studytracker-ccb52.web.app) | \`JS\` \`Firebase\` | Multi-user study progress tracker with Google Auth, Firestore real-time sync, and offline fallback. |
-| **[LOQ_Backlit_Customizer](https://github.com/Pr1nce-Raj/LOQ_Backlit_Customizer)** | \`Python\` | Keyboard backlight customizer utility for Lenovo LOQ laptops. |
-| **[portfolio](https://github.com/Pr1nce-Raj/portfolio)** | \`TS\` \`React\` | Interactive developer portfolio website built with a dark tactical amber UI. |
-| **[ByteShop](https://github.com/Pr1nce-Raj/ByteShop)** | \`JS\` \`React\` | Beginner-friendly open-source storefront repo built with React & Vite. |
 
 <p>
   ${pic("label-stack", "03 STACK & PROFILES")}
 </p>
 
-**Core:** \`Python\` · \`JavaScript\` · \`TypeScript\` · \`React\` · \`HTML/CSS\` · \`DSA\` · \`OOP\`  
-**Tools:** \`Git\` · \`GitHub Actions\` · \`Linux\` · \`Firebase\` · \`PowerShell\` · \`Wi-Fi/BT Scanning\` · \`Gemini API\`
+<p>
+  <strong>Core:</strong> <code>Python</code> · <code>JavaScript</code> · <code>TypeScript</code> · <code>React</code> · <code>HTML/CSS</code> · <code>DSA</code> · <code>OOP</code><br/>
+  <strong>Tools:</strong> <code>Git</code> · <code>GitHub Actions</code> · <code>Linux</code> · <code>Firebase</code> · <code>PowerShell</code> · <code>Wi-Fi/BT Scanning</code> · <code>Gemini API</code>
+</p>
 
 <p>
-  <a href="https://www.linkedin.com/in/pr1nceraj/"><img src="https://img.shields.io/badge/LinkedIn-pr1nceraj-0d1117?style=flat-square&labelColor=0d1117&color=f59e0b" alt="LinkedIn" /></a>
-  <a href="https://leetcode.com/u/Prince-RaJ/"><img src="https://img.shields.io/badge/LeetCode-Prince--RaJ-0d1117?style=flat-square&labelColor=0d1117&color=f59e0b" alt="LeetCode" /></a>
-  <a href="https://www.credly.com/users/prince-raj.9d709f94/badges"><img src="https://img.shields.io/badge/Credly-Badges-0d1117?style=flat-square&labelColor=0d1117&color=f59e0b" alt="Credly Badges" /></a>
+  ${CHIPS.map((c) => `<a href="${c.url}">${chipPic(c.id, c.label)}</a>`).join(" ")}
 </p>
 
 <p>
