@@ -1,0 +1,11 @@
+{
+  "name": "pr1nce-raj-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "render": "node scripts/render.mjs",
+    "pin": "node scripts/render.mjs --pin",
+    "build": "node scripts/fetch.mjs && node scripts/render.mjs"
+  }
+}

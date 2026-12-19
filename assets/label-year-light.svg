@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="36" viewBox="0 0 900 36" role="img" aria-label="04 THE PAST YEAR">
+<rect width="900" height="36" fill="#ffffff"/>
+<text x="2" y="23" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d97706" letter-spacing="0.8">04</text>
+<text x="36" y="23" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1f2328" letter-spacing="1.8">THE PAST YEAR</text>
+<line x1="152.8" y1="19" x2="200.8" y2="19" stroke="#d97706" stroke-width="1.2" opacity="0.85"/>
+<line x1="200.8" y1="19" x2="898" y2="19" stroke="#d0d7de" stroke-width="1"/>
+</svg>

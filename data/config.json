@@ -1,0 +1,47 @@
+{
+  "user": "Pr1nce-Raj",
+  "name": "Prince Raj",
+  "tagline": [
+    "Pragmatic Python developer & hackathon winner.",
+    "Clean architecture, security tools, and practical builds."
+  ],
+  "stats": {
+    "stars": "STARS",
+    "repos": "REPOS",
+    "contributions": "CONTRIBUTIONS / YR"
+  },
+  "peaks": [
+    {
+      "repo": "Pr1nce-Raj/ClassroomAI-Monitor",
+      "label": "CLASSROOM-AI",
+      "x": 0.50,
+      "y": 0.42,
+      "primary": true
+    },
+    {
+      "repo": "Pr1nce-Raj/Threat_monitor",
+      "label": "THREAT-MONITOR",
+      "x": 0.24,
+      "y": 0.72
+    },
+    {
+      "repo": "Pr1nce-Raj/Study-roadmap-tracker",
+      "label": "STUDY-TRACKER",
+      "x": 0.76,
+      "y": 0.67
+    },
+    {
+      "repo": "Pr1nce-Raj/LOQ_Backlit_Customizer",
+      "label": "LOQ-BACKLIT",
+      "x": 0.34,
+      "y": 0.21
+    }
+  ],
+  "sections": {
+    "featured": { "no": "01", "en": "FEATURED & WINS" },
+    "more": { "no": "02", "en": "MORE WORK" },
+    "stack": { "no": "03", "en": "STACK & PROFILES" },
+    "year": { "no": "04", "en": "THE PAST YEAR" }
+  },
+  "footer": "PRINCE RAJ · PR1NCE-RAJ"
+}
