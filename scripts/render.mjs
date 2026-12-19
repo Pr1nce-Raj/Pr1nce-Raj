@@ -1235,6 +1235,7 @@ const MORE_ROWS = [
 ];
 
 const CHIPS = [
+  { id: "portfolio", label: "Portfolio ↗", url: "https://pr1nce-raj.vercel.app" },
   { id: "linkedin", label: "LinkedIn ↗", url: "https://www.linkedin.com/in/pr1nceraj/" },
   { id: "leetcode", label: "LeetCode ↗", url: "https://leetcode.com/u/Prince-RaJ/" },
   { id: "credly", label: "Credly Badges ↗", url: "https://www.credly.com/users/prince-raj.9d709f94/badges" },
