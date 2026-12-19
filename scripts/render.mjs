@@ -965,7 +965,7 @@ function renderFeaturedCard(item, themeName, narrow = false) {
       );
     };
 
-    const trend = "M10 66Q24 62 34 54T58 56T84 42T108 46T124 38";
+    const trend = "M10 67Q24 63 34 56T58 58T84 47T108 51T124 44";
     const arrow = "M0 0l0 11 3-2.8 4.4 0z";
 
     return `
@@ -981,18 +981,18 @@ function renderFeaturedCard(item, themeName, narrow = false) {
         <path d="M8 76H130M18 112H128M12 40L28 24H126" fill="none" stroke="${t.topo}" stroke-width="0.7" opacity="0.65"/>
 
         <!-- Back row students (2 seated figures) -->
-        ${student(42, 42, 0.88, t.muted)}
-        ${student(92, 42, 0.88, t.muted)}
-        ${brackets(22, 31, 40, 38, t.accent, "lockA")}
+        ${student(42, 38, 0.86, t.muted)}
+        ${student(92, 38, 0.86, t.muted)}
+        ${brackets(22, 27, 40, 36, t.accent, "lockA")}
 
         <!-- Front row student (primary tracked subject) -->
-        ${student(66, 78, 1.06, t.ink)}
-        ${brackets(41, 65, 50, 46, t.accentBright, "lockB")}
-        <rect x="43" y="56" width="22" height="8" rx="1.2" fill="${t.bg}" stroke="${t.accent}" stroke-width="0.65" opacity="0.9"/>
-        <text x="54" y="62.2" text-anchor="middle" font-size="5.2" font-weight="600" fill="${t.accentBright}">94%</text>
+        ${student(66, 80, 1.04, t.ink)}
+        ${brackets(41, 67, 50, 46, t.accentBright, "lockB")}
+        <rect x="14" y="69" width="22" height="8.5" rx="1.4" fill="${t.bg}" stroke="${t.accent}" stroke-width="0.7" opacity="0.95"/>
+        <text x="25" y="75.3" text-anchor="middle" font-size="5.2" font-weight="600" fill="${t.accentBright}">94%</text>
 
         <!-- Faint tracking connector from student reticle to dashboard -->
-        <path class="flow" d="M91 78Q108 78 122 66" fill="none" stroke="${t.accent}" stroke-width="0.8" stroke-dasharray="2.5 3.5" opacity="0.55"/>
+        <path class="flow" d="M91 80Q108 80 122 68" fill="none" stroke="${t.accent}" stroke-width="0.8" stroke-dasharray="2.5 3.5" opacity="0.55"/>
 
         <!-- Inner overlapping window: live stats dashboard -->
         <g transform="translate(120 31)">
@@ -1005,16 +1005,16 @@ function renderFeaturedCard(item, themeName, narrow = false) {
           <text x="125" y="9.2" text-anchor="end" font-size="5.5" fill="${t.faint}" letter-spacing="0.7">STATS</text>
 
           <!-- Top KPI + mini live bar histogram -->
-          <text x="10" y="31" font-size="12.5" font-weight="700" fill="${t.accentBright}" letter-spacing="-0.3">92%</text>
-          <text x="10" y="38.5" font-size="5.2" fill="${t.faint}" letter-spacing="0.8">AVG FOCUS</text>
+          <text x="10" y="30" font-size="12.5" font-weight="700" fill="${t.accentBright}" letter-spacing="-0.3">92%</text>
+          <text x="10" y="39" font-size="5.1" fill="${t.faint}" letter-spacing="0.8">AVG FOCUS</text>
 
           <g fill="${t.accent}">
-            <rect class="b1" x="78" y="25" width="7" height="13" rx="1" opacity="0.45"/>
-            <rect class="b2" x="89" y="21" width="7" height="17" rx="1" opacity="0.7"/>
-            <rect class="b3" x="100" y="24" width="7" height="14" rx="1" opacity="0.55"/>
-            <rect class="b4" x="111" y="19" width="7" height="19" rx="1" opacity="0.95"/>
+            <rect class="b1" x="78" y="24" width="7" height="11" rx="1" opacity="0.45"/>
+            <rect class="b2" x="89" y="20" width="7" height="15" rx="1" opacity="0.7"/>
+            <rect class="b3" x="100" y="23" width="7" height="12" rx="1" opacity="0.55"/>
+            <rect class="b4" x="111" y="18" width="7" height="17" rx="1" opacity="0.95"/>
           </g>
-          <line x1="74" y1="38.5" x2="124" y2="38.5" stroke="${t.hair}" stroke-width="0.7"/>
+          <line x1="74" y1="35.5" x2="124" y2="35.5" stroke="${t.hair}" stroke-width="0.7"/>
 
           <!-- Live focus trend sparkline + travelling pulse -->
           <line x1="10" y1="68" x2="124" y2="68" stroke="${t.hair}" stroke-width="0.75"/>

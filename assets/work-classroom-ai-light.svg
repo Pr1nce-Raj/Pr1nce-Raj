@@ -49,18 +49,18 @@
         <path d="M8 76H130M18 112H128M12 40L28 24H126" fill="none" stroke="#f3e2c3" stroke-width="0.7" opacity="0.65"/>
 
         <!-- Back row students (2 seated figures) -->
-        <circle cx="42" cy="42" r="5.5" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M30.1 60.2Q30.1 49.7 42.0 49.7Q53.9 49.7 53.9 60.2" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M24.4 58.9H59.6M26.9 58.9L26.9 65.9M57.1 58.9L57.1 65.9" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
-        <circle cx="92" cy="42" r="5.5" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M80.1 60.2Q80.1 49.7 92.0 49.7Q103.9 49.7 103.9 60.2" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M74.4 58.9H109.6M76.9 58.9L76.9 65.9M107.1 58.9L107.1 65.9" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
-        <path class="lockA" d="M22 35.5V31H26.5M57.5 31H62V35.5M62 64.5V69H57.5M26.5 69H22V64.5" fill="none" stroke="#d97706" stroke-width="0.95" stroke-linecap="round"/>
+        <circle cx="42" cy="38" r="5.3" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M30.4 55.8Q30.4 45.5 42.0 45.5Q53.6 45.5 53.6 55.8" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M24.8 54.5H59.2M27.3 54.5L27.3 61.4M56.7 54.5L56.7 61.4" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="92" cy="38" r="5.3" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M80.4 55.8Q80.4 45.5 92.0 45.5Q103.6 45.5 103.6 55.8" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M74.8 54.5H109.2M77.3 54.5L77.3 61.4M106.7 54.5L106.7 61.4" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+        <path class="lockA" d="M22 31.5V27H26.5M57.5 27H62V31.5M62 58.5V63H57.5M26.5 63H22V58.5" fill="none" stroke="#d97706" stroke-width="0.95" stroke-linecap="round"/>
 
         <!-- Front row student (primary tracked subject) -->
-        <circle cx="66" cy="78" r="6.6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M51.7 99.9Q51.7 87.2 66.0 87.2Q80.3 87.2 80.3 99.9" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M44.8 98.4H87.2M47.3 98.4L47.3 106.8M84.7 98.4L84.7 106.8" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
-        <path class="lockB" d="M41 69.5V65H45.5M86.5 65H91V69.5M91 106.5V111H86.5M45.5 111H41V106.5" fill="none" stroke="#f59e0b" stroke-width="0.95" stroke-linecap="round"/>
-        <rect x="43" y="56" width="22" height="8" rx="1.2" fill="#ffffff" stroke="#d97706" stroke-width="0.65" opacity="0.9"/>
-        <text x="54" y="62.2" text-anchor="middle" font-size="5.2" font-weight="600" fill="#f59e0b">94%</text>
+        <circle cx="66" cy="80" r="6.4" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M52.0 101.5Q52.0 89.0 66.0 89.0Q80.0 89.0 80.0 101.5" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M45.2 100.0H86.8M47.7 100.0L47.7 108.3M84.3 100.0L84.3 108.3" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+        <path class="lockB" d="M41 71.5V67H45.5M86.5 67H91V71.5M91 108.5V113H86.5M45.5 113H41V108.5" fill="none" stroke="#f59e0b" stroke-width="0.95" stroke-linecap="round"/>
+        <rect x="14" y="69" width="22" height="8.5" rx="1.4" fill="#ffffff" stroke="#d97706" stroke-width="0.7" opacity="0.95"/>
+        <text x="25" y="75.3" text-anchor="middle" font-size="5.2" font-weight="600" fill="#f59e0b">94%</text>
 
         <!-- Faint tracking connector from student reticle to dashboard -->
-        <path class="flow" d="M91 78Q108 78 122 66" fill="none" stroke="#d97706" stroke-width="0.8" stroke-dasharray="2.5 3.5" opacity="0.55"/>
+        <path class="flow" d="M91 80Q108 80 122 68" fill="none" stroke="#d97706" stroke-width="0.8" stroke-dasharray="2.5 3.5" opacity="0.55"/>
 
         <!-- Inner overlapping window: live stats dashboard -->
         <g transform="translate(120 31)">
@@ -73,22 +73,22 @@
           <text x="125" y="9.2" text-anchor="end" font-size="5.5" fill="#8c959f" letter-spacing="0.7">STATS</text>
 
           <!-- Top KPI + mini live bar histogram -->
-          <text x="10" y="31" font-size="12.5" font-weight="700" fill="#f59e0b" letter-spacing="-0.3">92%</text>
-          <text x="10" y="38.5" font-size="5.2" fill="#8c959f" letter-spacing="0.8">AVG FOCUS</text>
+          <text x="10" y="30" font-size="12.5" font-weight="700" fill="#f59e0b" letter-spacing="-0.3">92%</text>
+          <text x="10" y="39" font-size="5.1" fill="#8c959f" letter-spacing="0.8">AVG FOCUS</text>
 
           <g fill="#d97706">
-            <rect class="b1" x="78" y="25" width="7" height="13" rx="1" opacity="0.45"/>
-            <rect class="b2" x="89" y="21" width="7" height="17" rx="1" opacity="0.7"/>
-            <rect class="b3" x="100" y="24" width="7" height="14" rx="1" opacity="0.55"/>
-            <rect class="b4" x="111" y="19" width="7" height="19" rx="1" opacity="0.95"/>
+            <rect class="b1" x="78" y="24" width="7" height="11" rx="1" opacity="0.45"/>
+            <rect class="b2" x="89" y="20" width="7" height="15" rx="1" opacity="0.7"/>
+            <rect class="b3" x="100" y="23" width="7" height="12" rx="1" opacity="0.55"/>
+            <rect class="b4" x="111" y="18" width="7" height="17" rx="1" opacity="0.95"/>
           </g>
-          <line x1="74" y1="38.5" x2="124" y2="38.5" stroke="#d0d7de" stroke-width="0.7"/>
+          <line x1="74" y1="35.5" x2="124" y2="35.5" stroke="#d0d7de" stroke-width="0.7"/>
 
           <!-- Live focus trend sparkline + travelling pulse -->
           <line x1="10" y1="68" x2="124" y2="68" stroke="#d0d7de" stroke-width="0.75"/>
-          <path d="M10 66Q24 62 34 54T58 56T84 42T108 46T124 38L124 68L10 68Z" fill="#d97706" opacity="0.08"/>
-          <path class="draw" pathLength="1" d="M10 66Q24 62 34 54T58 56T84 42T108 46T124 38" fill="none" stroke="#d97706" stroke-width="1.25" stroke-linecap="round"/>
-          <path class="run" pathLength="1" d="M10 66Q24 62 34 54T58 56T84 42T108 46T124 38" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10 67Q24 63 34 56T58 58T84 47T108 51T124 44L124 68L10 68Z" fill="#d97706" opacity="0.08"/>
+          <path class="draw" pathLength="1" d="M10 67Q24 63 34 56T58 58T84 47T108 51T124 44" fill="none" stroke="#d97706" stroke-width="1.25" stroke-linecap="round"/>
+          <path class="run" pathLength="1" d="M10 67Q24 63 34 56T58 58T84 47T108 51T124 44" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
 
           <!-- Micro status bars -->
           <rect x="10" y="74" width="44" height="3" rx="1.5" fill="#d0d7de"/>
