@@ -380,21 +380,27 @@ ${topo.body}
   fs.writeFileSync(path.join(ASSETS_DIR, file), svg, "utf8");
 }
 
-// ─── 2. Section Label Divider SVG ────────────────────────────────────────────
+// ─── 2. Section Label Divider SVG (with Nwflower-style laser pulse!) ─────────
 function renderLabel(id, no, title, themeName, narrow = false) {
   const t = THEMES[themeName];
   const W = narrow ? 420 : 900;
   const H = 36;
   const titleX = 36;
   const ruleStart = titleX + title.length * 7.6 + 18;
-  const accentLen = Math.min(48, Math.max(16, (W - ruleStart) * 0.14));
+  const ruleEnd = W - 2;
+  const delays = { featured: "0.2s", more: "0.7s", stack: "1.2s", year: "1.7s" };
+  const delay = delays[id] || "0.5s";
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(no)} ${esc(title)}">
+<style>
+  .pk{stroke-dasharray:.05 1.2;stroke-dashoffset:.1;animation:pk 6s cubic-bezier(.6,0,.35,1) infinite}
+  @keyframes pk{0%{stroke-dashoffset:.1}55%,100%{stroke-dashoffset:-1.1}}
+</style>
 <rect width="${W}" height="${H}" fill="${t.bg}"/>
 <text x="2" y="23" font-family="${FONT_MONO}" font-size="11.5" font-weight="600" fill="${t.accent}" letter-spacing="0.8">${esc(no)}</text>
 <text x="${titleX}" y="23" font-family="${FONT_MONO}" font-size="11.5" font-weight="600" fill="${t.ink}" letter-spacing="1.8">${esc(title)}</text>
-<line x1="${ruleStart.toFixed(1)}" y1="19" x2="${(ruleStart + accentLen).toFixed(1)}" y2="19" stroke="${t.accent}" stroke-width="1.2" opacity="0.85"/>
-<line x1="${(ruleStart + accentLen).toFixed(1)}" y1="19" x2="${W - 2}" y2="19" stroke="${t.hair}" stroke-width="1"/>
+<path d="M${ruleStart.toFixed(1)} 19H${ruleEnd}" stroke="${t.hair}" stroke-width="1" fill="none"/>
+<path class="pk" pathLength="1" d="M${ruleStart.toFixed(1)} 19H${ruleEnd}" stroke="${t.accent}" stroke-width="1.6" stroke-linecap="round" fill="none" style="animation-delay:${delay}"/>
 </svg>`;
 
   const file = narrow ? `label-${id}-narrow.svg` : `label-${id}-${themeName}.svg`;

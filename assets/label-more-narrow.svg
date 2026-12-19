@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="36" viewBox="0 0 420 36" role="img" aria-label="02 MORE WORK">
+<style>
+  .pk{stroke-dasharray:.05 1.2;stroke-dashoffset:.1;animation:pk 6s cubic-bezier(.6,0,.35,1) infinite}
+  @keyframes pk{0%{stroke-dashoffset:.1}55%,100%{stroke-dashoffset:-1.1}}
+</style>
 <rect width="420" height="36" fill="#0d1117"/>
 <text x="2" y="23" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#f59e0b" letter-spacing="0.8">02</text>
 <text x="36" y="23" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#e6edf3" letter-spacing="1.8">MORE WORK</text>
-<line x1="122.4" y1="19" x2="164.1" y2="19" stroke="#f59e0b" stroke-width="1.2" opacity="0.85"/>
-<line x1="164.1" y1="19" x2="418" y2="19" stroke="#2a3038" stroke-width="1"/>
+<path d="M122.4 19H418" stroke="#2a3038" stroke-width="1" fill="none"/>
+<path class="pk" pathLength="1" d="M122.4 19H418" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" fill="none" style="animation-delay:0.7s"/>
 </svg>
