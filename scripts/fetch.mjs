@@ -122,6 +122,18 @@ function computeStreakAndPeak(days) {
   };
 }
 
+async function fetchCommitCount(fullName) {
+  const url = `https://api.github.com/repos/${fullName}/commits?per_page=1`;
+  const res = await fetch(url, { headers });
+  if (res.status === 409) return 0; // empty repo
+  if (!res.ok) throw new Error(`HTTP ${res.status} for commits of ${fullName}`);
+  const link = res.headers.get("link") || "";
+  const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+  if (m) return parseInt(m[1], 10);
+  const data = await res.json();
+  return Array.isArray(data) ? data.length : 0;
+}
+
 async function main() {
   const existing = fs.existsSync(STATS_PATH) ? JSON.parse(fs.readFileSync(STATS_PATH, "utf8")) : {};
 
@@ -135,11 +147,29 @@ async function main() {
       name: r.name,
       stars: r.stargazers_count || 0,
       forks: r.forks_count || 0,
+      commits: existing.repos?.[r.full_name]?.commits ?? 0,
       language: r.language || "",
       description: r.description || "",
       updatedAt: r.updated_at,
     };
   }
+
+  // 1b. Exact commit counts for topographic peak repos (drives peak elevation!)
+  const peakRepos = [...new Set((config.peaks || []).map((p) => p.repo))];
+  await Promise.all(
+    peakRepos.map(async (fullName) => {
+      try {
+        const count = await fetchCommitCount(fullName);
+        if (!repoMap[fullName]) {
+          repoMap[fullName] = { name: fullName.split("/")[1] || fullName, stars: 0, forks: 0, commits: count, language: "", description: "" };
+        } else {
+          repoMap[fullName].commits = count;
+        }
+      } catch (err) {
+        console.warn(`Could not fetch commits for ${fullName}:`, err.message);
+      }
+    })
+  );
 
   // 2. Contributions (GraphQL preferred in Actions, HTML fallback locally)
   let contrib = null;
@@ -168,8 +198,9 @@ async function main() {
 
   fs.mkdirSync(path.dirname(STATS_PATH), { recursive: true });
   fs.writeFileSync(STATS_PATH, JSON.stringify(stats, null, 2) + "\n", "utf8");
+  const peakSummary = peakRepos.map((r) => `${r.split("/")[1]}=${repoMap[r]?.commits ?? 0}`).join(", ");
   console.log(
-    `Updated data/stats.json: ${totalStars} stars, ${ownRepos.length} repos, ${contrib.total} contributions/yr, longest streak ${derived.longestStreak}d, peak week ${derived.peakWeekTotal}`
+    `Updated data/stats.json: ${totalStars} stars, ${ownRepos.length} repos, ${contrib.total} contributions/yr, longest streak ${derived.longestStreak}d, peak week ${derived.peakWeekTotal} | commits: ${peakSummary}`
   );
 }
 

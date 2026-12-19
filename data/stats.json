@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:57:22.916Z",
+  "updatedAt": "2026-12-19T07:02:29.433Z",
   "user": "Pr1nce-Raj",
   "totalStars": 8,
   "publicRepos": 10,
@@ -9,6 +9,7 @@
       "name": "ByteShop",
       "stars": 0,
       "forks": 2,
+      "commits": 0,
       "language": "JavaScript",
       "description": "",
       "updatedAt": "2026-10-12T18:03:28Z"
@@ -17,6 +18,7 @@
       "name": "ClassroomAI-Monitor",
       "stars": 4,
       "forks": 0,
+      "commits": 22,
       "language": "JavaScript",
       "description": "AI-powered classroom engagement monitoring with live focus scoring, behavior detection, teacher transcription, and session analysis.",
       "updatedAt": "2026-08-30T18:14:04Z"
@@ -25,6 +27,7 @@
       "name": "codealpha_tasks",
       "stars": 0,
       "forks": 0,
+      "commits": 0,
       "language": "Python",
       "description": "CodeAlpha Python Development Internship Tasks",
       "updatedAt": "2026-11-27T07:24:04Z"
@@ -33,6 +36,7 @@
       "name": "LeetCode-solutions",
       "stars": 0,
       "forks": 0,
+      "commits": 0,
       "language": "Python",
       "description": "Collection of LeetCode questions to ace the coding interview! - Created using [LeetHub](https://github.com/QasimWani/LeetHub)",
       "updatedAt": "2026-09-02T18:25:44Z"
@@ -41,6 +45,7 @@
       "name": "LOQ_Backlit_Customizer",
       "stars": 1,
       "forks": 0,
+      "commits": 7,
       "language": "Python",
       "description": "",
       "updatedAt": "2026-11-11T18:19:09Z"
@@ -49,6 +54,7 @@
       "name": "portfolio",
       "stars": 0,
       "forks": 0,
+      "commits": 0,
       "language": "TypeScript",
       "description": "",
       "updatedAt": "2026-10-12T13:07:12Z"
@@ -57,6 +63,7 @@
       "name": "Pr1nce-Raj",
       "stars": 0,
       "forks": 0,
+      "commits": 0,
       "language": "JavaScript",
       "description": "",
       "updatedAt": "2026-12-19T06:38:40Z"
@@ -65,6 +72,7 @@
       "name": "SARV_Infotech",
       "stars": 0,
       "forks": 0,
+      "commits": 0,
       "language": "JavaScript",
       "description": "",
       "updatedAt": "2026-09-11T10:14:41Z"
@@ -73,6 +81,7 @@
       "name": "Study-roadmap-tracker",
       "stars": 1,
       "forks": 0,
+      "commits": 12,
       "language": "HTML",
       "description": "Study progress tracker with daily task management, routine planning, and Google-synced cloud storage via Firebase.",
       "updatedAt": "2026-08-23T09:11:16Z"
@@ -81,6 +90,7 @@
       "name": "Threat_monitor",
       "stars": 2,
       "forks": 0,
+      "commits": 9,
       "language": "Python",
       "description": "A powerful local network monitor that sweeps your Wi-Fi and Bluetooth spectrums to detect and alert you of unknown devices.",
       "updatedAt": "2026-12-14T09:27:59Z"
