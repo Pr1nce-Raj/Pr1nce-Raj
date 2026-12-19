@@ -931,7 +931,7 @@ function renderFooter(themeName, narrow = false) {
 function renderFeaturedCard(item, themeName, narrow = false) {
   const t = THEMES[themeName];
   const W = narrow ? 420 : 900;
-  const H = narrow ? 156 : 150;
+  const H = narrow ? 280 : 150;
   const repoInfo = stats.repos?.[item.repo] || {};
   const stars = item.starsOverride ?? repoInfo.stars ?? 0;
   const forks = item.forksOverride ?? repoInfo.forks ?? 0;
@@ -942,60 +942,107 @@ function renderFeaturedCard(item, themeName, narrow = false) {
   if (lang) metaParts.push({ text: lang, color: t.muted });
   if (item.badge) metaParts.push({ text: item.badge, color: t.accent });
 
-  // Mini wireframe window preview with real marching-squares contours (amber themed)
-  const winW = 216;
-  const winH = 104;
-  const winX = W - winW - 6;
-  const winY = 20;
-  let miniPreview = "";
-  if (!narrow) {
-    const ix = winX + 14;
-    const iy = winY + 30;
-    const iw = winW - 28;
-    const ih = 62;
-    const miniField = terrain({
-      w: iw,
-      h: ih,
-      seed: 3,
-      peaks: [
-        { x: ix + iw * 0.62, y: iy + ih * 0.56, h: 1.0, r: iw * 0.22 },
-        { x: ix + iw * 0.28, y: iy + ih * 0.78, h: 0.62, r: iw * 0.16 },
-      ],
-    });
-    const miniLines = contours(miniField, {
-      x0: ix,
-      y0: iy,
-      w: iw,
-      h: ih,
-      cell: 3,
-      levels: Array.from({ length: 8 }, (_, k) => 0.12 + k * 0.1),
-    });
-    const miniContours = miniLines
-      .filter((l) => l.d)
-      .map((l, k) => {
-        const isIdx = k % 3 === 2;
-        const base = isIdx ? t.topoIdx : t.topo;
-        const delay = (0.8 + (miniLines.length - 1 - k) * 0.22).toFixed(2);
-        return `<path class="rip" d="${l.d}" fill="none" stroke="${base}" stroke-width="${isIdx ? "0.95" : "0.7"}" style="--base:${base};animation-delay:${delay}s"/>`;
-      })
-      .join("");
+  // ClassroomAI-Monitor wireframe illustration:
+  // Outer window = classroom feed with 3 seated students + AI focus brackets
+  // Overlapping inner window = live stats dashboard (same nested-window footprint as Nwflower!)
+  function classroomArt(tx, ty, scale) {
+    // Base coordinate box: 262 x 124
+    const brackets = (x, y, w, h, color, cls = "") => {
+      const c = 4.5;
+      return `<path class="${cls}" d="M${x} ${y + c}V${y}H${x + c}M${x + w - c} ${y}H${x + w}V${y + c}M${x + w} ${y + h - c}V${y + h}H${x + w - c}M${x + c} ${y + h}H${x}V${y + h - c}" fill="none" stroke="${color}" stroke-width="0.95" stroke-linecap="round"/>`;
+    };
+    const student = (cx, cy, s, stroke, fill = t.bg) => {
+      const hr = 6.2 * s;
+      const sy = cy + hr + 2.5 * s;
+      const sw = 13.5 * s;
+      const sh = 12 * s;
+      const dw = 20 * s;
+      const dy = sy + sh - 1.5 * s;
+      return (
+        `<circle cx="${cx}" cy="${cy}" r="${hr.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1"/>` +
+        `<path d="M${(cx - sw).toFixed(1)} ${(sy + sh).toFixed(1)}Q${(cx - sw).toFixed(1)} ${sy.toFixed(1)} ${cx.toFixed(1)} ${sy.toFixed(1)}Q${(cx + sw).toFixed(1)} ${sy.toFixed(1)} ${(cx + sw).toFixed(1)} ${(sy + sh).toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1"/>` +
+        `<path d="M${(cx - dw).toFixed(1)} ${dy.toFixed(1)}H${(cx + dw).toFixed(1)}M${(cx - dw + 2.5).toFixed(1)} ${dy.toFixed(1)}L${(cx - dw + 2.5).toFixed(1)} ${(dy + 8 * s).toFixed(1)}M${(cx + dw - 2.5).toFixed(1)} ${dy.toFixed(1)}L${(cx + dw - 2.5).toFixed(1)} ${(dy + 8 * s).toFixed(1)}" fill="none" stroke="${t.hair}" stroke-width="1" stroke-linecap="round"/>`
+      );
+    };
 
-    miniPreview = `
-      <defs>
-        <clipPath id="miniClip"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="2"/></clipPath>
-      </defs>
-      <g>
-        <rect x="${winX}" y="${winY}" width="${winW}" height="${winH}" rx="4" fill="${t.bg}" stroke="${t.hair}" stroke-width="1"/>
-        <line x1="${winX}" y1="${winY + 18}" x2="${winX + winW}" y2="${winY + 18}" stroke="${t.hair}" stroke-width="1"/>
-        <circle cx="${winX + 12}" cy="${winY + 9}" r="2.2" fill="${t.accent}" opacity="0.9"/>
-        <circle cx="${winX + 21}" cy="${winY + 9}" r="2.2" fill="${t.faint}" opacity="0.5"/>
-        <circle cx="${winX + 30}" cy="${winY + 9}" r="2.2" fill="${t.faint}" opacity="0.5"/>
-        <g clip-path="url(#miniClip)">${miniContours}</g>
-        <rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="2" fill="none" stroke="${t.accent}" stroke-width="0.9" opacity="0.55"/>
-        <path d="M${winX + winW - 44} ${winY + 64}l2 12 4-4 5 5 2-2-5-5 5-2z" fill="${t.bg}" stroke="${t.ink}" stroke-width="0.9" stroke-linejoin="round"/>
+    const trend = "M10 66Q24 62 34 54T58 56T84 42T108 46T124 38";
+    const arrow = "M0 0l0 11 3-2.8 4.4 0z";
+
+    return `
+      <g transform="translate(${tx} ${ty}) scale(${scale})" font-family="${FONT_MONO}">
+        <!-- Outer window: classroom camera feed -->
+        <rect x="0" y="0" width="262" height="124" rx="3.5" fill="${t.bg}" stroke="${t.hair}" stroke-width="1"/>
+        <path d="M0 17H262" stroke="${t.hair}" stroke-width="1"/>
+        <circle class="rec" cx="10" cy="8.5" r="2.1" fill="${t.accent}"/>
+        <text x="16" y="11" font-size="6.2" fill="${t.faint}" letter-spacing="0.8">CAM-01 · LIVE</text>
+        <path d="M226 8.5h6M239 6h5.5v5h-5.5zM251 6l5.5 5m0-5l-5.5 5" fill="none" stroke="${t.faint}" stroke-width="0.9" opacity="0.7"/>
+
+        <!-- Subtle classroom depth/grid floor lines -->
+        <path d="M8 76H130M18 112H128M12 40L28 24H126" fill="none" stroke="${t.topo}" stroke-width="0.7" opacity="0.65"/>
+
+        <!-- Back row students (2 seated figures) -->
+        ${student(42, 42, 0.88, t.muted)}
+        ${student(92, 42, 0.88, t.muted)}
+        ${brackets(22, 31, 40, 38, t.accent, "lockA")}
+
+        <!-- Front row student (primary tracked subject) -->
+        ${student(66, 78, 1.06, t.ink)}
+        ${brackets(41, 65, 50, 46, t.accentBright, "lockB")}
+        <rect x="43" y="56" width="22" height="8" rx="1.2" fill="${t.bg}" stroke="${t.accent}" stroke-width="0.65" opacity="0.9"/>
+        <text x="54" y="62.2" text-anchor="middle" font-size="5.2" font-weight="600" fill="${t.accentBright}">94%</text>
+
+        <!-- Faint tracking connector from student reticle to dashboard -->
+        <path class="flow" d="M91 78Q108 78 122 66" fill="none" stroke="${t.accent}" stroke-width="0.8" stroke-dasharray="2.5 3.5" opacity="0.55"/>
+
+        <!-- Inner overlapping window: live stats dashboard -->
+        <g transform="translate(120 31)">
+          <rect x="0" y="0" width="134" height="86" rx="5.5" fill="${t.bg}"/>
+          <rect class="draw" pathLength="1" x="0" y="0" width="134" height="86" rx="5.5" fill="none" stroke="${t.accent}" stroke-width="1.15"/>
+          <path d="M0 14H134" stroke="${t.accent}" stroke-width="0.75" opacity="0.4"/>
+          <circle cx="9" cy="7" r="1.9" fill="${t.accent}" opacity="0.95"/>
+          <circle cx="16.5" cy="7" r="1.9" fill="${t.faint}" opacity="0.55"/>
+          <circle cx="24" cy="7" r="1.9" fill="${t.faint}" opacity="0.55"/>
+          <text x="125" y="9.2" text-anchor="end" font-size="5.5" fill="${t.faint}" letter-spacing="0.7">STATS</text>
+
+          <!-- Top KPI + mini live bar histogram -->
+          <text x="10" y="31" font-size="12.5" font-weight="700" fill="${t.accentBright}" letter-spacing="-0.3">92%</text>
+          <text x="10" y="38.5" font-size="5.2" fill="${t.faint}" letter-spacing="0.8">AVG FOCUS</text>
+
+          <g fill="${t.accent}">
+            <rect class="b1" x="78" y="25" width="7" height="13" rx="1" opacity="0.45"/>
+            <rect class="b2" x="89" y="21" width="7" height="17" rx="1" opacity="0.7"/>
+            <rect class="b3" x="100" y="24" width="7" height="14" rx="1" opacity="0.55"/>
+            <rect class="b4" x="111" y="19" width="7" height="19" rx="1" opacity="0.95"/>
+          </g>
+          <line x1="74" y1="38.5" x2="124" y2="38.5" stroke="${t.hair}" stroke-width="0.7"/>
+
+          <!-- Live focus trend sparkline + travelling pulse -->
+          <line x1="10" y1="68" x2="124" y2="68" stroke="${t.hair}" stroke-width="0.75"/>
+          <path d="${trend}L124 68L10 68Z" fill="${t.accent}" opacity="0.08"/>
+          <path class="draw" pathLength="1" d="${trend}" fill="none" stroke="${t.accent}" stroke-width="1.25" stroke-linecap="round"/>
+          <path class="run" pathLength="1" d="${trend}" fill="none" stroke="${t.accentBright}" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Micro status bars -->
+          <rect x="10" y="74" width="44" height="3" rx="1.5" fill="${t.hair}"/>
+          <rect x="10" y="74" width="37" height="3" rx="1.5" fill="${t.accent}" opacity="0.85"/>
+          <rect x="64" y="74" width="44" height="3" rx="1.5" fill="${t.hair}"/>
+          <rect x="64" y="74" width="29" height="3" rx="1.5" fill="${t.gold}" opacity="0.8"/>
+          <text x="124" y="77.2" text-anchor="end" font-size="4.8" fill="${t.muted}">3/3</text>
+        </g>
+
+        <!-- Pointer cursor moving between student feed and stats dashboard -->
+        <g class="cur">
+          <circle class="click" cx="204" cy="73" r="7.5" fill="none" stroke="${t.accent}" stroke-width="0.9"/>
+          <g transform="translate(204 73)">
+            <path d="${arrow}" fill="${t.bg}" stroke="${t.ink}" stroke-width="1" stroke-linejoin="round"/>
+          </g>
+        </g>
       </g>
     `;
   }
+
+  const textY = narrow ? 156 : 0;
+  const miniPreview = narrow ? classroomArt(79, 8, 1.0) : classroomArt(632, 12, 1.0);
 
   let metaSvg = "";
   let mx = 4;
@@ -1009,7 +1056,7 @@ function renderFeaturedCard(item, themeName, narrow = false) {
 
   const kickerSvg = decodeText(item.kicker, {
     x: 4,
-    y: 24,
+    y: textY + 24,
     fontSize: 10.5,
     fill: t.accent,
     letterSpacing: 1.2,
@@ -1020,15 +1067,34 @@ function renderFeaturedCard(item, themeName, narrow = false) {
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(item.title)}">
 <style>
-  @keyframes rip{0%,22%,100%{stroke:var(--base)}6%{stroke:${t.accent}}}
-  .rip{animation:rip 7s ease-in-out infinite}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s cubic-bezier(.4,.1,.2,1) .15s forwards}
+  @keyframes flow{to{stroke-dashoffset:-12}}
+  .flow{animation:flow 2.4s linear infinite}
+  @keyframes run{from{stroke-dashoffset:.06}to{stroke-dashoffset:-1}}
+  .run{stroke-dasharray:.045 2;stroke-dashoffset:.06;animation:run 5.5s cubic-bezier(.45,0,.55,1) 2.1s infinite}
+  @keyframes rec{0%,45%,100%{opacity:1}55%,85%{opacity:.25}}
+  .rec{animation:rec 2s ease-in-out infinite}
+  @keyframes lockA{0%,100%{opacity:.35}50%{opacity:.9}}
+  .lockA{animation:lockA 4s ease-in-out 1.2s infinite}
+  @keyframes lockB{0%,100%{opacity:.75}50%{opacity:1}}
+  .lockB{animation:lockB 3.2s ease-in-out infinite}
+  @keyframes bPulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+  .b1{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 3.6s ease-in-out infinite}
+  .b2{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 3.1s ease-in-out .5s infinite}
+  .b3{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 4.0s ease-in-out 1.0s infinite}
+  .b4{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 2.8s ease-in-out 1.4s infinite}
+  @keyframes cur{0%,10%{transform:translate(0,0)}24%,36%{transform:translate(-138px,10px)}50%,64%{transform:translate(-34px,-16px)}78%,90%{transform:translate(8px,-2px)}100%{transform:translate(0,0)}}
+  .cur{animation:cur 10s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes click{0%,22%,38%,48%,66%,76%,92%,100%{opacity:0;transform:scale(.2)}25%,52%,80%{opacity:.9;transform:scale(.28)}32%,60%,88%{opacity:0;transform:scale(1)}}
+  .click{transform-box:fill-box;transform-origin:center;animation:click 10s linear infinite}
   ${DECODE_CSS}
 </style>
 <rect width="${W}" height="${H}" fill="${t.bg}"/>
 ${kickerSvg}
-<text x="4" y="62" font-family="${FONT_SANS}" font-size="${narrow ? 28 : 34}" font-weight="700" fill="${t.ink}" letter-spacing="-0.8">${esc(item.title)}</text>
-<text x="4" y="88" font-family="${FONT_SANS}" font-size="${narrow ? 12.5 : 13.5}" fill="${t.muted}">${esc(desc1)}</text>
-${desc2 ? `<text x="4" y="106" font-family="${FONT_SANS}" font-size="${narrow ? 12.5 : 13.5}" fill="${t.muted}">${esc(desc2)}</text>` : ""}
+<text x="4" y="${textY + 62}" font-family="${FONT_SANS}" font-size="${narrow ? 28 : 34}" font-weight="700" fill="${t.ink}" letter-spacing="-0.8">${esc(item.title)}</text>
+<text x="4" y="${textY + 88}" font-family="${FONT_SANS}" font-size="${narrow ? 12.2 : 13.5}" fill="${t.muted}">${esc(desc1)}</text>
+${desc2 ? `<text x="4" y="${textY + 106}" font-family="${FONT_SANS}" font-size="${narrow ? 12.2 : 13.5}" fill="${t.muted}">${esc(desc2)}</text>` : ""}
 ${metaSvg}
 ${miniPreview}
 <line x1="2" y1="${H - 1}" x2="${W - 2}" y2="${H - 1}" stroke="${t.hair}" stroke-width="1"/>

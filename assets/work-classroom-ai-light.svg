@@ -1,7 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="ClassroomAI-Monitor">
 <style>
-  @keyframes rip{0%,22%,100%{stroke:var(--base)}6%{stroke:#d97706}}
-  .rip{animation:rip 7s ease-in-out infinite}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s cubic-bezier(.4,.1,.2,1) .15s forwards}
+  @keyframes flow{to{stroke-dashoffset:-12}}
+  .flow{animation:flow 2.4s linear infinite}
+  @keyframes run{from{stroke-dashoffset:.06}to{stroke-dashoffset:-1}}
+  .run{stroke-dasharray:.045 2;stroke-dashoffset:.06;animation:run 5.5s cubic-bezier(.45,0,.55,1) 2.1s infinite}
+  @keyframes rec{0%,45%,100%{opacity:1}55%,85%{opacity:.25}}
+  .rec{animation:rec 2s ease-in-out infinite}
+  @keyframes lockA{0%,100%{opacity:.35}50%{opacity:.9}}
+  .lockA{animation:lockA 4s ease-in-out 1.2s infinite}
+  @keyframes lockB{0%,100%{opacity:.75}50%{opacity:1}}
+  .lockB{animation:lockB 3.2s ease-in-out infinite}
+  @keyframes bPulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.62)}}
+  .b1{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 3.6s ease-in-out infinite}
+  .b2{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 3.1s ease-in-out .5s infinite}
+  .b3{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 4.0s ease-in-out 1.0s infinite}
+  .b4{transform-box:fill-box;transform-origin:50% 100%;animation:bPulse 2.8s ease-in-out 1.4s infinite}
+  @keyframes cur{0%,10%{transform:translate(0,0)}24%,36%{transform:translate(-138px,10px)}50%,64%{transform:translate(-34px,-16px)}78%,90%{transform:translate(8px,-2px)}100%{transform:translate(0,0)}}
+  .cur{animation:cur 10s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes click{0%,22%,38%,48%,66%,76%,92%,100%{opacity:0;transform:scale(.2)}25%,52%,80%{opacity:.9;transform:scale(.28)}32%,60%,88%{opacity:0;transform:scale(1)}}
+  .click{transform-box:fill-box;transform-origin:center;animation:click 10s linear infinite}
   
   .dc text:nth-child(1){animation:dA 12s var(--d) infinite both}
   .dc text:nth-child(2){animation:dB 12s var(--d) infinite both}
@@ -18,18 +37,74 @@
 <text x="4" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" fill="#57606a">behavior detection, teacher transcription, and session analysis.</text>
 <text x="4" y="128" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#b45309">★ 4</text><text x="42.7" y="128" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#57606a">Python · React</text><text x="157.3" y="128" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#d97706">1ST PLACE</text>
 
-      <defs>
-        <clipPath id="miniClip"><rect x="692" y="50" width="188" height="62" rx="2"/></clipPath>
-      </defs>
-      <g>
-        <rect x="678" y="20" width="216" height="104" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-        <line x1="678" y1="38" x2="894" y2="38" stroke="#d0d7de" stroke-width="1"/>
-        <circle cx="690" cy="29" r="2.2" fill="#d97706" opacity="0.9"/>
-        <circle cx="699" cy="29" r="2.2" fill="#8c959f" opacity="0.5"/>
-        <circle cx="708" cy="29" r="2.2" fill="#8c959f" opacity="0.5"/>
-        <g clip-path="url(#miniClip)"><path class="rip" d="M698.4 50.0L692.0 53.1M879.5 50.0Q878.0 53.0 877.9 54.5Q877.7 56.0 878.2 57.5Q878.8 59.0 879.9 60.3L881.0 61.6M692.0 66.1Q701.0 70.0 701.8 70.5Q702.6 71.0 703.3 72.5Q704.1 74.0 703.6 75.5Q703.0 77.0 702.0 78.0Q701.0 79.0 696.5 82.5L692.0 85.9M692.0 94.2Q694.0 98.0 694.4 99.5Q694.8 101.0 694.4 102.5Q694.0 104.0 693.0 105.1L692.0 106.1" fill="none" stroke="#f3e2c3" stroke-width="0.7" style="--base:#f3e2c3;animation-delay:2.34s"/><path class="rip" d="M710.6 50.0Q702.2 56.0 701.5 57.5Q700.8 59.0 702.1 60.5Q703.5 62.0 706.7 63.9Q710.0 65.7 711.3 66.9Q712.5 68.0 713.2 69.5Q713.8 71.0 713.7 72.5Q713.6 74.0 712.9 75.5Q712.1 77.0 707.9 81.5Q703.7 86.0 702.8 87.5Q701.9 89.0 701.7 90.5Q701.5 92.0 702.6 96.5Q703.7 101.0 703.6 102.5Q703.6 104.0 702.3 106.3Q701.0 108.7 698.6 110.8L696.3 113.0M865.8 50.0Q868.6 59.0 869.8 60.5Q870.9 62.0 875.6 66.5Q880.2 71.0 880.6 72.5Q880.9 74.0 880.2 75.5Q879.5 77.0 876.7 80.0Q873.9 83.0 873.1 84.5Q872.3 86.0 872.3 87.5Q872.3 89.0 873.0 90.5Q873.7 92.0 877.4 95.8L881.0 99.6" fill="none" stroke="#f3e2c3" stroke-width="0.7" style="--base:#f3e2c3;animation-delay:2.12s"/><path class="rip" d="M723.0 50.0Q720.5 56.0 721.5 60.5Q722.5 65.0 722.1 68.0Q721.7 71.0 720.4 74.0Q719.0 77.0 715.3 81.5Q711.6 86.0 710.7 87.5Q709.8 89.0 709.4 90.5Q709.0 92.0 709.9 98.0Q710.8 104.0 710.4 106.7Q710.0 109.5 709.3 111.2L708.5 113.0M855.8 50.0Q860.0 59.0 860.9 60.5Q861.8 62.0 865.6 66.5Q869.4 71.0 869.7 72.5Q870.1 74.0 867.8 78.5Q865.6 83.0 865.3 84.5Q864.9 86.0 865.1 87.5Q865.2 89.0 865.8 90.5Q866.5 92.0 869.8 96.5Q873.2 101.0 873.6 102.5Q874.1 104.0 873.7 105.5Q873.2 107.0 870.4 110.0L867.6 113.0" fill="none" stroke="#e2be82" stroke-width="0.95" style="--base:#e2be82;animation-delay:1.90s"/><path class="rip" d="M738.8 50.0Q739.2 56.0 738.4 57.5Q737.6 59.0 734.3 63.0Q731.0 66.9 727.9 72.0Q724.9 77.0 721.5 81.5Q718.2 86.0 716.8 89.0Q715.4 92.0 715.5 95.0Q715.7 98.0 717.4 105.5L719.1 113.0M847.0 50.0Q849.3 53.0 851.7 58.1Q854.0 63.3 856.3 67.1Q858.6 71.0 859.1 72.5Q859.6 74.0 859.1 78.5Q858.7 83.0 859.0 86.0Q859.2 89.0 862.0 95.0Q864.8 101.0 864.9 102.5Q865.0 104.0 864.3 105.5Q863.6 107.0 860.7 110.0L857.8 113.0" fill="none" stroke="#f3e2c3" stroke-width="0.7" style="--base:#f3e2c3;animation-delay:1.68s"/><path class="rip" d="M761.6 50.0Q737.0 68.3 734.6 71.1Q732.3 74.0 727.4 81.5Q722.5 89.0 721.7 92.0Q720.9 95.0 721.4 98.0Q721.8 101.0 723.4 104.6Q725.0 108.3 726.9 110.6L728.8 113.0M838.1 50.0Q841.1 53.0 842.8 56.0Q844.4 59.0 845.7 63.5Q847.0 68.0 849.0 72.6Q851.0 77.3 853.7 87.6Q856.4 98.0 856.6 99.5Q856.8 101.0 856.4 102.5Q856.0 104.0 852.2 108.5L848.4 113.0" fill="none" stroke="#f3e2c3" stroke-width="0.7" style="--base:#f3e2c3;animation-delay:1.46s"/><path class="rip" d="M782.5 50.0Q770.0 54.2 761.0 58.6Q752.0 63.1 748.0 65.5Q743.9 68.0 740.9 71.0Q737.8 74.0 733.2 81.5Q728.6 89.0 727.6 92.0Q726.6 95.0 726.6 96.5Q726.6 98.0 727.3 100.3Q728.0 102.6 729.4 104.8Q730.8 107.0 732.4 108.5Q734.0 110.0 736.3 111.5L738.6 113.0M827.5 50.0Q832.2 53.0 833.6 54.5Q835.0 56.0 835.8 57.5Q836.5 59.0 837.1 63.5Q837.7 68.0 838.2 69.5Q838.7 71.0 842.6 77.0Q846.5 83.0 847.9 87.5Q849.2 92.0 849.4 95.0Q849.5 98.0 849.1 99.5Q848.7 101.0 847.8 102.5Q846.9 104.0 842.9 108.5L838.9 113.0" fill="none" stroke="#e2be82" stroke-width="0.95" style="--base:#e2be82;animation-delay:1.24s"/><path class="rip" d="M749.7 113.0Q743.0 110.2 740.4 108.6Q737.8 107.0 736.3 105.5Q734.8 104.0 734.0 102.5Q733.1 101.0 732.8 99.5Q732.4 98.0 732.5 96.5Q732.6 95.0 733.1 93.5Q733.6 92.0 738.5 83.0Q743.4 74.0 744.9 72.5Q746.4 71.0 749.2 69.1Q752.0 67.2 762.5 62.5Q773.0 57.8 777.5 56.3Q782.0 54.8 786.5 53.7Q791.0 52.6 798.5 51.7Q806.0 50.8 809.0 51.0Q812.0 51.1 815.0 51.7Q818.0 52.3 819.5 52.8Q821.0 53.3 823.3 54.6Q825.6 56.0 826.8 57.5Q827.9 59.0 828.3 60.5Q828.7 62.0 828.8 65.0Q828.9 68.0 829.3 69.5Q829.8 71.0 830.9 72.5Q832.0 74.0 835.5 77.4Q839.0 80.9 840.7 83.4Q842.3 86.0 843.0 89.0Q843.8 92.0 843.7 93.5Q843.6 95.0 843.0 96.5Q842.5 98.0 841.4 99.5Q840.3 101.0 835.4 105.5Q830.5 110.0 829.5 111.5L828.4 113.0" fill="none" stroke="#f3e2c3" stroke-width="0.7" style="--base:#f3e2c3;animation-delay:1.02s"/><path class="rip" d="M764.7 113.0Q753.4 110.0 749.7 108.5Q746.1 107.0 744.0 105.5Q741.9 104.0 740.8 102.5Q739.7 101.0 739.4 99.5Q739.1 98.0 739.3 96.5Q739.6 95.0 742.1 90.5Q744.5 86.0 746.0 81.5Q747.4 77.0 748.5 75.5Q749.5 74.0 751.2 72.5Q752.8 71.0 755.4 69.4Q758.0 67.9 762.5 65.9Q767.0 63.9 773.0 61.9Q779.0 59.8 783.5 58.6Q788.0 57.3 792.5 56.6Q797.0 55.8 800.0 55.6Q803.0 55.5 807.5 56.0Q812.0 56.5 814.7 57.7Q817.3 59.0 818.3 60.5Q819.3 62.0 819.7 65.0Q820.1 68.0 820.7 69.5Q821.2 71.0 822.4 72.5Q823.6 74.0 829.1 78.5Q834.6 83.0 835.7 84.5Q836.7 86.0 837.3 87.5Q837.9 89.0 838.0 90.5Q838.1 92.0 837.6 93.5Q837.1 95.0 835.9 96.5Q834.7 98.0 827.7 102.5Q820.7 107.0 818.0 110.0L815.3 113.0" fill="none" stroke="#f3e2c3" stroke-width="0.7" style="--base:#f3e2c3;animation-delay:0.80s"/></g>
-        <rect x="692" y="50" width="188" height="62" rx="2" fill="none" stroke="#d97706" stroke-width="0.9" opacity="0.55"/>
-        <path d="M850 84l2 12 4-4 5 5 2-2-5-5 5-2z" fill="#ffffff" stroke="#1f2328" stroke-width="0.9" stroke-linejoin="round"/>
+      <g transform="translate(632 12) scale(1)" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+        <!-- Outer window: classroom camera feed -->
+        <rect x="0" y="0" width="262" height="124" rx="3.5" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+        <path d="M0 17H262" stroke="#d0d7de" stroke-width="1"/>
+        <circle class="rec" cx="10" cy="8.5" r="2.1" fill="#d97706"/>
+        <text x="16" y="11" font-size="6.2" fill="#8c959f" letter-spacing="0.8">CAM-01 · LIVE</text>
+        <path d="M226 8.5h6M239 6h5.5v5h-5.5zM251 6l5.5 5m0-5l-5.5 5" fill="none" stroke="#8c959f" stroke-width="0.9" opacity="0.7"/>
+
+        <!-- Subtle classroom depth/grid floor lines -->
+        <path d="M8 76H130M18 112H128M12 40L28 24H126" fill="none" stroke="#f3e2c3" stroke-width="0.7" opacity="0.65"/>
+
+        <!-- Back row students (2 seated figures) -->
+        <circle cx="42" cy="42" r="5.5" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M30.1 60.2Q30.1 49.7 42.0 49.7Q53.9 49.7 53.9 60.2" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M24.4 58.9H59.6M26.9 58.9L26.9 65.9M57.1 58.9L57.1 65.9" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="92" cy="42" r="5.5" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M80.1 60.2Q80.1 49.7 92.0 49.7Q103.9 49.7 103.9 60.2" fill="#ffffff" stroke="#57606a" stroke-width="1"/><path d="M74.4 58.9H109.6M76.9 58.9L76.9 65.9M107.1 58.9L107.1 65.9" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+        <path class="lockA" d="M22 35.5V31H26.5M57.5 31H62V35.5M62 64.5V69H57.5M26.5 69H22V64.5" fill="none" stroke="#d97706" stroke-width="0.95" stroke-linecap="round"/>
+
+        <!-- Front row student (primary tracked subject) -->
+        <circle cx="66" cy="78" r="6.6" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M51.7 99.9Q51.7 87.2 66.0 87.2Q80.3 87.2 80.3 99.9" fill="#ffffff" stroke="#1f2328" stroke-width="1"/><path d="M44.8 98.4H87.2M47.3 98.4L47.3 106.8M84.7 98.4L84.7 106.8" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+        <path class="lockB" d="M41 69.5V65H45.5M86.5 65H91V69.5M91 106.5V111H86.5M45.5 111H41V106.5" fill="none" stroke="#f59e0b" stroke-width="0.95" stroke-linecap="round"/>
+        <rect x="43" y="56" width="22" height="8" rx="1.2" fill="#ffffff" stroke="#d97706" stroke-width="0.65" opacity="0.9"/>
+        <text x="54" y="62.2" text-anchor="middle" font-size="5.2" font-weight="600" fill="#f59e0b">94%</text>
+
+        <!-- Faint tracking connector from student reticle to dashboard -->
+        <path class="flow" d="M91 78Q108 78 122 66" fill="none" stroke="#d97706" stroke-width="0.8" stroke-dasharray="2.5 3.5" opacity="0.55"/>
+
+        <!-- Inner overlapping window: live stats dashboard -->
+        <g transform="translate(120 31)">
+          <rect x="0" y="0" width="134" height="86" rx="5.5" fill="#ffffff"/>
+          <rect class="draw" pathLength="1" x="0" y="0" width="134" height="86" rx="5.5" fill="none" stroke="#d97706" stroke-width="1.15"/>
+          <path d="M0 14H134" stroke="#d97706" stroke-width="0.75" opacity="0.4"/>
+          <circle cx="9" cy="7" r="1.9" fill="#d97706" opacity="0.95"/>
+          <circle cx="16.5" cy="7" r="1.9" fill="#8c959f" opacity="0.55"/>
+          <circle cx="24" cy="7" r="1.9" fill="#8c959f" opacity="0.55"/>
+          <text x="125" y="9.2" text-anchor="end" font-size="5.5" fill="#8c959f" letter-spacing="0.7">STATS</text>
+
+          <!-- Top KPI + mini live bar histogram -->
+          <text x="10" y="31" font-size="12.5" font-weight="700" fill="#f59e0b" letter-spacing="-0.3">92%</text>
+          <text x="10" y="38.5" font-size="5.2" fill="#8c959f" letter-spacing="0.8">AVG FOCUS</text>
+
+          <g fill="#d97706">
+            <rect class="b1" x="78" y="25" width="7" height="13" rx="1" opacity="0.45"/>
+            <rect class="b2" x="89" y="21" width="7" height="17" rx="1" opacity="0.7"/>
+            <rect class="b3" x="100" y="24" width="7" height="14" rx="1" opacity="0.55"/>
+            <rect class="b4" x="111" y="19" width="7" height="19" rx="1" opacity="0.95"/>
+          </g>
+          <line x1="74" y1="38.5" x2="124" y2="38.5" stroke="#d0d7de" stroke-width="0.7"/>
+
+          <!-- Live focus trend sparkline + travelling pulse -->
+          <line x1="10" y1="68" x2="124" y2="68" stroke="#d0d7de" stroke-width="0.75"/>
+          <path d="M10 66Q24 62 34 54T58 56T84 42T108 46T124 38L124 68L10 68Z" fill="#d97706" opacity="0.08"/>
+          <path class="draw" pathLength="1" d="M10 66Q24 62 34 54T58 56T84 42T108 46T124 38" fill="none" stroke="#d97706" stroke-width="1.25" stroke-linecap="round"/>
+          <path class="run" pathLength="1" d="M10 66Q24 62 34 54T58 56T84 42T108 46T124 38" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Micro status bars -->
+          <rect x="10" y="74" width="44" height="3" rx="1.5" fill="#d0d7de"/>
+          <rect x="10" y="74" width="37" height="3" rx="1.5" fill="#d97706" opacity="0.85"/>
+          <rect x="64" y="74" width="44" height="3" rx="1.5" fill="#d0d7de"/>
+          <rect x="64" y="74" width="29" height="3" rx="1.5" fill="#b45309" opacity="0.8"/>
+          <text x="124" y="77.2" text-anchor="end" font-size="4.8" fill="#57606a">3/3</text>
+        </g>
+
+        <!-- Pointer cursor moving between student feed and stats dashboard -->
+        <g class="cur">
+          <circle class="click" cx="204" cy="73" r="7.5" fill="none" stroke="#d97706" stroke-width="0.9"/>
+          <g transform="translate(204 73)">
+            <path d="M0 0l0 11 3-2.8 4.4 0z" fill="#ffffff" stroke="#1f2328" stroke-width="1" stroke-linejoin="round"/>
+          </g>
+        </g>
       </g>
     
 <line x1="2" y1="149" x2="898" y2="149" stroke="#d0d7de" stroke-width="1"/>
