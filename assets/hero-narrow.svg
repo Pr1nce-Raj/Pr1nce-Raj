@@ -73,7 +73,7 @@
 <!-- Inline Metrics Strip -->
 
       <g class="in" style="animation-delay:0.35s">
-        <text x="18" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#fbbf24" letter-spacing="-0.3">8</text>
+        <text x="18" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#fbbf24" letter-spacing="-0.3">9</text>
         <text x="34" y="161" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="500" fill="#6e7681" letter-spacing="0.9">STARS</text>
       </g>
     
@@ -83,7 +83,7 @@
       </g>
     
       <g class="in" style="animation-delay:0.63s">
-        <text x="152" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#e6edf3" letter-spacing="-0.3">416</text>
+        <text x="152" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#e6edf3" letter-spacing="-0.3">418</text>
         <text x="188" y="161" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="500" fill="#6e7681" letter-spacing="0.9">CONTRIBUTIONS / YR</text>
       </g>
     
