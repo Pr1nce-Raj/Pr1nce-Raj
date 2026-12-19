@@ -14,27 +14,27 @@
     {
       "repo": "Pr1nce-Raj/ClassroomAI-Monitor",
       "label": "CLASSROOM-AI",
-      "x": 0.54,
-      "y": 0.44,
+      "x": 0.56,
+      "y": 0.46,
       "primary": true
     },
     {
       "repo": "Pr1nce-Raj/Study-roadmap-tracker",
       "label": "STUDY-TRACKER",
-      "x": 0.72,
+      "x": 0.77,
       "y": 0.62
     },
     {
       "repo": "Pr1nce-Raj/Threat_monitor",
       "label": "THREAT-MONITOR",
-      "x": 0.34,
+      "x": 0.27,
       "y": 0.63
     },
     {
       "repo": "Pr1nce-Raj/LOQ_Backlit_Customizer",
       "label": "LOQ-BACKLIT",
-      "x": 0.42,
-      "y": 0.27
+      "x": 0.34,
+      "y": 0.25
     }
   ],
   "sections": {
