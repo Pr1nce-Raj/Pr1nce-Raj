@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:30:02.854Z",
+  "updatedAt": "2026-12-20T05:20:07.966Z",
   "user": "Pr1nce-Raj",
   "totalStars": 9,
   "publicRepos": 10,
@@ -107,34 +107,6 @@
   "contributions": {
     "total": 422,
     "days": [
-      {
-        "date": "2025-12-14",
-        "count": 0
-      },
-      {
-        "date": "2025-12-15",
-        "count": 0
-      },
-      {
-        "date": "2025-12-16",
-        "count": 0
-      },
-      {
-        "date": "2025-12-17",
-        "count": 0
-      },
-      {
-        "date": "2025-12-18",
-        "count": 0
-      },
-      {
-        "date": "2025-12-19",
-        "count": 0
-      },
-      {
-        "date": "2025-12-20",
-        "count": 0
-      },
       {
         "date": "2025-12-21",
         "count": 0
@@ -1590,15 +1562,14 @@
       {
         "date": "2026-12-19",
         "count": 25
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0
       }
     ],
     "longestStreak": 21,
     "weeks": [
-      {
-        "start": "2025-12-14",
-        "end": "2025-12-20",
-        "total": 0
-      },
       {
         "start": "2025-12-21",
         "end": "2025-12-27",
@@ -1858,9 +1829,14 @@
         "start": "2026-12-13",
         "end": "2026-12-19",
         "total": 25
+      },
+      {
+        "start": "2026-12-20",
+        "end": "2026-12-20",
+        "total": 0
       }
     ],
-    "peakWeekIndex": 38,
+    "peakWeekIndex": 37,
     "peakWeekTotal": 66,
     "peakWeekStart": "2026-09-06"
   }
