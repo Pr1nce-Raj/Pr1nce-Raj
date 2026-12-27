@@ -73,18 +73,18 @@
 <!-- Inline Metrics Strip -->
 
       <g class="in" style="animation-delay:0.35s">
-        <text x="16" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="600" fill="#b45309" letter-spacing="-0.3">9</text>
-        <text x="34" y="211" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#8c959f" letter-spacing="0.9">STARS</text>
+        <text x="16" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="600" fill="#b45309" letter-spacing="-0.3">12</text>
+        <text x="46" y="211" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#8c959f" letter-spacing="0.9">STARS</text>
       </g>
     
       <g class="in" style="animation-delay:0.49s">
-        <text x="96" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="600" fill="#1f2328" letter-spacing="-0.3">10</text>
-        <text x="126" y="211" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#8c959f" letter-spacing="0.9">REPOS</text>
+        <text x="108" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="600" fill="#1f2328" letter-spacing="-0.3">10</text>
+        <text x="138" y="211" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#8c959f" letter-spacing="0.9">REPOS</text>
       </g>
     
       <g class="in" style="animation-delay:0.63s">
-        <text x="188" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="600" fill="#1f2328" letter-spacing="-0.3">424</text>
-        <text x="230" y="211" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#8c959f" letter-spacing="0.9">CONTRIBUTIONS / YR</text>
+        <text x="200" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="19" font-weight="600" fill="#1f2328" letter-spacing="-0.3">424</text>
+        <text x="242" y="211" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" fill="#8c959f" letter-spacing="0.9">CONTRIBUTIONS / YR</text>
       </g>
     
 

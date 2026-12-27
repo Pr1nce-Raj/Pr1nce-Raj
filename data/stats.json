@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T06:02:20.645Z",
+  "updatedAt": "2026-12-27T13:39:43.666Z",
   "user": "Pr1nce-Raj",
-  "totalStars": 9,
+  "totalStars": 12,
   "publicRepos": 10,
   "allPublicRepos": 13,
   "repos": {
@@ -25,12 +25,12 @@
     },
     "Pr1nce-Raj/codealpha_tasks": {
       "name": "codealpha_tasks",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "commits": 0,
       "language": "Python",
       "description": "CodeAlpha Python Development Internship Tasks",
-      "updatedAt": "2026-11-27T07:24:04Z"
+      "updatedAt": "2026-12-27T10:13:26Z"
     },
     "Pr1nce-Raj/LeetCode-solutions": {
       "name": "LeetCode-solutions",
@@ -52,21 +52,21 @@
     },
     "Pr1nce-Raj/portfolio": {
       "name": "portfolio",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "commits": 0,
       "language": "TypeScript",
       "description": "",
-      "updatedAt": "2026-10-12T13:07:12Z"
+      "updatedAt": "2026-12-27T10:13:37Z"
     },
     "Pr1nce-Raj/Pr1nce-Raj": {
       "name": "Pr1nce-Raj",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "commits": 0,
       "language": "JavaScript",
       "description": "",
-      "updatedAt": "2026-12-19T07:18:35Z"
+      "updatedAt": "2026-12-27T10:13:25Z"
     },
     "Pr1nce-Raj/SARV_Infotech": {
       "name": "SARV_Infotech",
